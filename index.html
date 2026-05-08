@@ -1,0 +1,966 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asian Wok &amp; Cafe – Grorud Senter, Oslo</title>
+<meta name="description" content="Asian Wok &amp; Cafe på Grorud Senter. Ferske wok-retter, nudler, curry og mer. Ring 21 38 02 11.">
+<meta name="theme-color" content="#0f0a06">
+<meta property="og:title" content="Asian Wok &amp; Cafe – Grorud, Oslo">
+<meta property="og:description" content="Autentisk asiatisk mat på Grorud Senter. Wok, nudler, curry og spring rolls.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --bg:       #0f0a06;
+  --bg2:      #160e07;
+  --bg3:      #1d1208;
+  --card:     #221508;
+  --border:   rgba(212,160,60,0.18);
+  --red:      #d94f1e;
+  --orange:   #e8751a;
+  --gold:     #c8961e;
+  --gold2:    #f0c050;
+  --cream:    #f5e8c8;
+  --muted:    #8a7555;
+  --text:     #e8ddc8;
+  --radius:   12px;
+  --nav-h:    68px;
+  --max:      1160px;
+  --tr:       0.28s ease;
+}
+
+/* ── RESET ───────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;
+     overflow-x:hidden;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer}
+
+/* ── UTILITIES ───────────────────────────────────────────── */
+.container{width:100%;max-width:var(--max);margin:0 auto;padding:0 5%}
+.serif{font-family:'Playfair Display',serif}
+.gold{color:var(--gold2)}
+
+.tag{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:1.4px;
+     text-transform:uppercase;color:var(--orange);margin-bottom:.65rem}
+
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4vw,2.8rem);
+               font-weight:700;color:var(--cream);line-height:1.2}
+
+.divider{display:flex;align-items:center;gap:1rem;margin:1.1rem 0 2.8rem}
+.divider::before,.divider::after{content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border))}
+.divider::after{background:linear-gradient(90deg,var(--border),transparent)}
+.divider span{color:var(--gold);font-size:.9rem;flex-shrink:0}
+
+/* ── BACKGROUND TEXTURE ──────────────────────────────────── */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 45% at 15% 8%,  rgba(217,79,30,.07) 0%,transparent 60%),
+    radial-gradient(ellipse 55% 40% at 85% 85%, rgba(200,150,30,.06) 0%,transparent 55%)}
+
+/* ── NAV ─────────────────────────────────────────────────── */
+nav{position:fixed;inset:0 0 auto;height:var(--nav-h);z-index:900;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 5%;gap:1.5rem;
+    background:rgba(15,10,6,.9);backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--border);
+    transition:background var(--tr)}
+nav.solid{background:rgba(15,10,6,.98)}
+
+.nav-brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
+.nav-icon{width:40px;height:40px;border-radius:9px;
+          background:linear-gradient(135deg,var(--red),var(--gold));
+          display:flex;align-items:center;justify-content:center;font-size:20px;
+          box-shadow:0 0 14px rgba(217,79,30,.35)}
+.nav-name{font-family:'Playfair Display',serif;font-size:1.05rem;
+          font-weight:700;color:var(--cream);line-height:1.15}
+.nav-sub{font-size:.6rem;color:var(--gold);letter-spacing:1.8px;
+         text-transform:uppercase;font-weight:400}
+
+.nav-links{display:flex;align-items:center;gap:1.6rem}
+.nav-links a{color:var(--muted);font-size:.86rem;font-weight:500;
+             transition:color var(--tr);position:relative;padding-bottom:2px}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:var(--orange);transform:scaleX(0);transition:transform var(--tr)}
+.nav-links a:hover{color:var(--cream)}
+.nav-links a:hover::after{transform:scaleX(1)}
+
+.nav-cta{background:linear-gradient(135deg,var(--red),var(--orange));
+         color:#fff!important;padding:8px 18px;border-radius:7px;
+         font-weight:600!important;font-size:.84rem!important;
+         box-shadow:0 0 14px rgba(217,79,30,.35);
+         transition:transform var(--tr),box-shadow var(--tr)!important}
+.nav-cta:hover{transform:translateY(-2px);
+               box-shadow:0 4px 22px rgba(217,79,30,.5)!important}
+.nav-cta::after{display:none!important}
+
+.hamburger{display:none;flex-direction:column;gap:5px;
+           background:none;border:none;padding:5px}
+.hamburger span{display:block;width:23px;height:2px;background:var(--cream);
+                border-radius:2px;transition:all var(--tr)}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ── HERO ────────────────────────────────────────────────── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;
+      justify-content:center;text-align:center;overflow:hidden;
+      padding:calc(var(--nav-h)+2rem) 5% 4rem}
+
+.hero-bg{position:absolute;inset:0;
+  background:linear-gradient(180deg,#0f0a06 0%,#1a0d04 55%,#0f0a06 100%)}
+
+/* steam */
+.steam{position:absolute;bottom:0;left:0;right:0;height:220px;pointer-events:none;overflow:hidden}
+.sp{position:absolute;bottom:0;border-radius:50%;filter:blur(10px);
+    background:radial-gradient(ellipse,rgba(255,155,60,.14) 0%,transparent 70%)}
+.sp:nth-child(1){left:10%;width:50px;height:70px;animation:st 4.2s ease-in-out infinite}
+.sp:nth-child(2){left:28%;width:38px;height:55px;animation:st2 3.6s ease-in-out infinite .9s}
+.sp:nth-child(3){left:50%;width:55px;height:80px;animation:st 5s ease-in-out infinite 1.6s}
+.sp:nth-child(4){left:70%;width:40px;height:60px;animation:st2 4.1s ease-in-out infinite .4s}
+.sp:nth-child(5){left:87%;width:35px;height:50px;animation:st 3.9s ease-in-out infinite 2.1s}
+
+@keyframes st{
+  0%{transform:translateY(0) scaleX(1);opacity:0}
+  18%{opacity:.65}75%{opacity:.2}
+  100%{transform:translateY(-130px) scaleX(2);opacity:0}}
+@keyframes st2{
+  0%{transform:translateY(0) scaleX(1);opacity:0}
+  20%{opacity:.5}78%{opacity:.15}
+  100%{transform:translateY(-110px) scaleX(2.4);opacity:0}}
+
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes glow{
+  0%,100%{box-shadow:0 0 18px rgba(217,79,30,.4),0 0 38px rgba(217,79,30,.18)}
+  50%    {box-shadow:0 0 32px rgba(217,79,30,.55),0 0 65px rgba(217,79,30,.28)}}
+@keyframes shimmer{
+  0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+
+.hero-content{position:relative;z-index:2;max-width:840px;animation:fadeUp .9s ease .2s both}
+
+.hero-badge{display:inline-flex;align-items:center;gap:7px;
+            background:rgba(217,79,30,.14);border:1px solid rgba(217,79,30,.38);
+            border-radius:100px;padding:5px 16px;font-size:.72rem;color:var(--orange);
+            letter-spacing:1.4px;text-transform:uppercase;font-weight:600;margin-bottom:1.6rem}
+
+.hero-title{font-family:'Playfair Display',serif;
+            font-size:clamp(2.8rem,8vw,5.8rem);font-weight:900;
+            color:var(--cream);line-height:1.05;margin-bottom:1.4rem}
+.hero-title .shine{
+  background:linear-gradient(120deg,var(--orange) 0%,var(--gold2) 45%,var(--orange) 100%);
+  background-size:200% auto;-webkit-background-clip:text;background-clip:text;
+  color:transparent;animation:shimmer 3.2s linear infinite}
+
+.hero-sub{font-size:clamp(.95rem,2vw,1.18rem);color:var(--muted);
+          max-width:520px;margin:0 auto 2.6rem;font-weight:300;line-height:1.78}
+
+.hero-btns{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+
+.btn-p{background:linear-gradient(135deg,var(--red),var(--orange));
+       color:#fff;padding:14px 30px;border-radius:8px;font-size:.92rem;
+       font-weight:600;border:none;display:inline-flex;align-items:center;gap:7px;
+       text-decoration:none;animation:glow 2.6s ease-in-out infinite;
+       transition:transform var(--tr)}
+.btn-p:hover{transform:translateY(-3px) scale(1.02)}
+
+.btn-s{background:transparent;color:var(--cream);padding:13px 28px;border-radius:8px;
+       font-size:.92rem;font-weight:500;text-decoration:none;
+       border:1px solid rgba(240,192,80,.38);display:inline-flex;align-items:center;gap:7px;
+       transition:all var(--tr)}
+.btn-s:hover{border-color:var(--gold2);color:var(--gold2);
+             background:rgba(200,150,30,.08);transform:translateY(-2px)}
+
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+             display:flex;flex-direction:column;align-items:center;gap:7px;
+             color:var(--muted);font-size:.68rem;letter-spacing:2px;
+             text-transform:uppercase;animation:float 2.8s ease-in-out infinite}
+.hero-scroll-line{width:1px;height:34px;
+                  background:linear-gradient(to bottom,var(--gold),transparent)}
+
+/* ── INFO STRIP ──────────────────────────────────────────── */
+.info-strip{background:var(--bg2);border-top:1px solid var(--border);
+            border-bottom:1px solid var(--border);padding:1.6rem 0;position:relative;z-index:1}
+.info-strip .container{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.info-item{display:flex;align-items:center;gap:10px;padding:.5rem 1.2rem;
+           background:var(--card);border:1px solid var(--border);border-radius:10px;
+           transition:border-color var(--tr)}
+.info-item:hover{border-color:rgba(217,79,30,.32)}
+.info-icon{font-size:1.3rem;flex-shrink:0}
+.info-label{font-size:.68rem;letter-spacing:1.2px;text-transform:uppercase;
+            color:var(--muted);margin-bottom:1px}
+.info-val{font-size:.9rem;font-weight:600;color:var(--cream)}
+.info-sub{font-size:.76rem;color:var(--muted)}
+
+/* ── SECTIONS COMMON ─────────────────────────────────────── */
+.section{padding:88px 0;position:relative;z-index:1}
+.section-alt{background:var(--bg2)}
+.section-alt::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border) 25%,var(--border) 75%,transparent)}
+
+/* ── REVEAL ──────────────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.reveal.show{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ── HOURS CARD ──────────────────────────────────────────── */
+.hours-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+            padding:1.4rem 1.6rem;max-width:360px}
+.hours-row{display:flex;justify-content:space-between;font-size:.88rem;padding:.3rem 0;
+           border-bottom:1px solid rgba(212,160,60,.08)}
+.hours-row:last-child{border-bottom:none}
+.hours-row .day{color:var(--muted)}
+.hours-row .time{color:var(--cream);font-weight:500}
+.hours-row.today .day{color:var(--gold2);font-weight:600}
+.hours-row.today .time{color:var(--gold2)}
+.closed-txt{color:rgba(217,79,30,.75)}
+
+/* ── INFO GRID ───────────────────────────────────────────── */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:start}
+
+.info-block h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--cream);margin-bottom:1.2rem}
+.info-block p{color:var(--muted);font-size:.92rem;line-height:1.7;margin-bottom:.8rem}
+.info-block strong{color:var(--cream)}
+
+.price-badge{display:inline-flex;align-items:center;gap:8px;margin-top:.5rem;
+             background:rgba(200,150,30,.12);border:1px solid rgba(200,150,30,.28);
+             border-radius:8px;padding:.55rem 1rem;font-size:.88rem;color:var(--gold2);font-weight:600}
+
+/* ── MENU ────────────────────────────────────────────────── */
+.menu-tabs{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.menu-tab{background:var(--card);border:1px solid var(--border);color:var(--muted);
+          padding:8px 18px;border-radius:100px;font-size:.82rem;font-weight:500;
+          cursor:pointer;transition:all var(--tr);white-space:nowrap}
+.menu-tab:hover{color:var(--cream);border-color:rgba(217,79,30,.3)}
+.menu-tab.active{background:linear-gradient(135deg,rgba(217,79,30,.28),rgba(232,117,26,.18));
+                 border-color:var(--orange);color:var(--cream);
+                 box-shadow:0 0 12px rgba(217,79,30,.18)}
+
+.menu-cat{display:none}.menu-cat.show{display:block;animation:fadeUp .3s ease}
+
+.menu-list{display:flex;flex-direction:column;gap:.5rem}
+.menu-item{display:grid;grid-template-columns:1fr auto;gap:1rem;
+           padding:1.1rem 1.3rem;background:var(--card);
+           border:1px solid var(--border);border-radius:10px;
+           transition:all var(--tr);cursor:default}
+.menu-item:hover{border-color:rgba(217,79,30,.32);background:#271604;transform:translateX(4px)}
+.menu-item-name{font-weight:600;color:var(--cream);font-size:.95rem;margin-bottom:.2rem;
+                display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.menu-item-desc{font-size:.78rem;color:var(--muted);line-height:1.5}
+.menu-item-price{font-family:'Playfair Display',serif;font-size:1.1rem;
+                 font-weight:700;color:var(--gold2);white-space:nowrap;align-self:center}
+.hot{font-size:.66rem;background:rgba(217,79,30,.2);border:1px solid rgba(217,79,30,.38);
+     color:var(--orange);padding:1px 6px;border-radius:4px;font-weight:600;letter-spacing:.4px}
+.veg{font-size:.66rem;background:rgba(46,160,60,.2);border:1px solid rgba(46,160,60,.35);
+     color:#5de077;padding:1px 6px;border-radius:4px;font-weight:600;letter-spacing:.4px}
+
+.menu-note{font-size:.78rem;color:var(--muted);margin-top:2.5rem;
+           padding:1rem 1.3rem;background:var(--card);border:1px solid var(--border);
+           border-radius:9px;line-height:1.6}
+
+/* ── CONTACT ─────────────────────────────────────────────── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+
+.contact-card{background:var(--card);border:1px solid var(--border);
+              border-radius:var(--radius);padding:2rem;transition:border-color var(--tr)}
+.contact-card:hover{border-color:rgba(217,79,30,.32)}
+.contact-card h3{font-family:'Playfair Display',serif;font-size:1.4rem;
+                 color:var(--cream);margin-bottom:1.4rem}
+
+.cinfo-row{display:flex;align-items:flex-start;gap:12px;margin-bottom:1.1rem}
+.cinfo-icon{font-size:1.25rem;flex-shrink:0;margin-top:2px}
+.cinfo-label{font-size:.68rem;letter-spacing:1.3px;text-transform:uppercase;
+             color:var(--orange);margin-bottom:3px}
+.cinfo-val{color:var(--cream);font-size:.94rem;font-weight:500;line-height:1.5}
+.cinfo-sub{font-size:.78rem;color:var(--muted);margin-top:2px}
+
+.cta-group{display:flex;flex-direction:column;gap:.8rem;margin-top:1.6rem}
+.btn-call{background:linear-gradient(135deg,var(--red),var(--orange));
+          color:#fff;padding:13px 22px;border-radius:8px;font-size:.92rem;
+          font-weight:600;border:none;text-decoration:none;
+          display:flex;align-items:center;gap:8px;justify-content:center;
+          animation:glow 2.6s ease-in-out infinite;transition:transform var(--tr)}
+.btn-call:hover{transform:translateY(-2px)}
+.btn-map{background:transparent;color:var(--cream);padding:12px 22px;
+         border-radius:8px;font-size:.92rem;font-weight:500;text-decoration:none;
+         border:1px solid rgba(240,192,80,.35);
+         display:flex;align-items:center;gap:8px;justify-content:center;
+         transition:all var(--tr)}
+.btn-map:hover{border-color:var(--gold2);color:var(--gold2);
+               background:rgba(200,150,30,.07);transform:translateY(-2px)}
+
+/* Map embed */
+.map-wrap{border-radius:var(--radius);overflow:hidden;
+          border:1px solid var(--border);height:100%;min-height:340px;
+          background:var(--card);display:flex;flex-direction:column}
+.map-wrap iframe{flex:1;border:none;
+  filter:invert(88%) hue-rotate(180deg) brightness(.75) saturate(.82)}
+
+/* ── FOOTER ──────────────────────────────────────────────── */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:2.8rem 0 1.6rem}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;
+              flex-wrap:wrap;gap:1.2rem;margin-bottom:2rem}
+.footer-brand .nav-name{font-size:1.1rem}
+.footer-brand p{color:var(--muted);font-size:.82rem;margin-top:.4rem;max-width:280px;line-height:1.6}
+.footer-links{display:flex;flex-direction:column;gap:.4rem;text-align:right}
+.footer-links a{color:var(--muted);font-size:.82rem;transition:color var(--tr)}
+.footer-links a:hover{color:var(--cream)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.3rem;
+               display:flex;justify-content:space-between;align-items:center;
+               flex-wrap:wrap;gap:.5rem}
+.footer-bottom p{color:var(--muted);font-size:.76rem}
+.footer-bottom span{color:var(--orange)}
+
+/* ── MOBILE ──────────────────────────────────────────────── */
+@media(max-width:820px){
+  .info-grid,.contact-grid{grid-template-columns:1fr}
+  .map-wrap{min-height:260px}
+}
+@media(max-width:720px){
+  .nav-links{display:none}
+  .nav-links.open{
+    display:flex;flex-direction:column;
+    position:fixed;inset:var(--nav-h) 0 0;
+    background:rgba(15,10,6,.97);backdrop-filter:blur(18px);
+    padding:2rem 5%;gap:0;z-index:890;overflow-y:auto;
+    animation:fadeUp .25s ease}
+  .nav-links.open li{border-bottom:1px solid var(--border)}
+  .nav-links.open a{padding:1rem 0;font-size:1.05rem;display:block}
+  .hamburger{display:flex}
+  .hero-btns{flex-direction:column;align-items:center}
+  .btn-p,.btn-s{width:100%;max-width:260px;justify-content:center}
+  .menu-tabs{gap:.35rem}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+  .footer-links{text-align:left}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .cta-group .btn-call,.cta-group .btn-map{font-size:.86rem}
+}
+@media(max-width:400px){
+  .info-strip .container{flex-direction:column;align-items:center}
+  .info-item{width:100%;max-width:320px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════
+     NAVBAR
+════════════════════════════════════ -->
+<nav id="nav" role="navigation" aria-label="Hovednavigasjon">
+  <a href="#topp" class="nav-brand" aria-label="Asian Wok & Cafe – tilbake til toppen">
+    <div class="nav-icon" aria-hidden="true">🥢</div>
+    <div>
+      <div class="nav-name">Asian Wok &amp; Cafe</div>
+      <div class="nav-sub">Grorud Senter · Oslo</div>
+    </div>
+  </a>
+
+  <ul class="nav-links" id="navLinks" role="menubar">
+    <li><a href="#meny"    role="menuitem">Meny</a></li>
+    <li><a href="#info"    role="menuitem">Info</a></li>
+    <li><a href="#kontakt" role="menuitem">Kontakt</a></li>
+    <li><a href="tel:21380211" class="nav-cta" role="menuitem">📞 Ring oss</a></li>
+  </ul>
+
+  <button class="hamburger" id="ham"
+    aria-label="Åpne navigasjonsmeny" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══════════════════════════════════
+     HERO
+════════════════════════════════════ -->
+<section class="hero" id="topp" aria-label="Velkomstseksjon">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="steam" aria-hidden="true">
+    <div class="sp"></div><div class="sp"></div><div class="sp"></div>
+    <div class="sp"></div><div class="sp"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge" role="text">🍜 Ekte smak fra Asia – på Grorud</div>
+    <h1 class="hero-title serif">
+      Asian Wok<br><span class="shine">&amp; Cafe</span>
+    </h1>
+    <p class="hero-sub">
+      Ferske wok-retter, dampende nudler og autentiske curryer – laget med ekte kjærlighet og råvarer av topp kvalitet. Hent mat eller spis hos oss på Grorud Senter.
+    </p>
+    <div class="hero-btns">
+      <a href="#meny" class="btn-p">🍜 Se menyen</a>
+      <a href="#kontakt" class="btn-s">📍 Finn oss</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     INFO STRIP
+════════════════════════════════════ -->
+<div class="info-strip" role="region" aria-label="Rask informasjon">
+  <div class="container">
+    <div class="info-item">
+      <span class="info-icon" aria-hidden="true">📍</span>
+      <div>
+        <div class="info-label">Adresse</div>
+        <div class="info-val">Grorud Senter</div>
+        <div class="info-sub">Bergensveien 2, Oslo</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon" aria-hidden="true">📞</span>
+      <div>
+        <div class="info-label">Telefon</div>
+        <div class="info-val"><a href="tel:21380211" style="color:inherit">21 38 02 11</a></div>
+        <div class="info-sub">Ring for bestilling</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon" aria-hidden="true">🕐</span>
+      <div>
+        <div class="info-label">I dag</div>
+        <div class="info-val" id="stripToday">–</div>
+        <div class="info-sub" id="stripStatus">–</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon" aria-hidden="true">💰</span>
+      <div>
+        <div class="info-label">Prisnivå</div>
+        <div class="info-val">200–300 kr</div>
+        <div class="info-sub">Per person</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     MENY
+════════════════════════════════════ -->
+<section class="section" id="meny" aria-labelledby="meny-heading">
+  <div class="container">
+
+    <div class="reveal">
+      <p class="tag">Det beste fra Asia</p>
+      <h2 class="section-title" id="meny-heading">Vår <span class="gold">Meny</span></h2>
+      <div class="divider"><span>✦</span></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="menu-tabs reveal d1" role="tablist" aria-label="Menykategorier">
+      <button class="menu-tab active" onclick="showCat('nudler',this)" role="tab"
+        aria-selected="true" aria-controls="cat-nudler" id="tab-nudler">🍜 Nudler</button>
+      <button class="menu-tab" onclick="showCat('ris',this)" role="tab"
+        aria-selected="false" aria-controls="cat-ris" id="tab-ris">🍚 Fried Rice</button>
+      <button class="menu-tab" onclick="showCat('curry',this)" role="tab"
+        aria-selected="false" aria-controls="cat-curry" id="tab-curry">🍛 Curry</button>
+      <button class="menu-tab" onclick="showCat('wok',this)" role="tab"
+        aria-selected="false" aria-controls="cat-wok" id="tab-wok">🥘 Wok</button>
+      <button class="menu-tab" onclick="showCat('rolls',this)" role="tab"
+        aria-selected="false" aria-controls="cat-rolls" id="tab-rolls">🥟 Spring Rolls</button>
+    </div>
+
+    <!-- Nudler -->
+    <div class="menu-cat show reveal d2" id="cat-nudler" role="tabpanel" aria-labelledby="tab-nudler">
+      <div class="menu-list">
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Pad Thai Kylling <span class="hot">🌶 Sterk</span></div>
+            <div class="menu-item-desc">Risnudler wok-stekt med kylling, egg, bønnespirer, peanøtter og tamarind-saus</div>
+          </div>
+          <div class="menu-item-price">179 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Pad Thai Biff <span class="hot">🌶 Sterk</span></div>
+            <div class="menu-item-desc">Klassisk Pad Thai med mør norsk biff, vårløk og ristet peanøtttopping</div>
+          </div>
+          <div class="menu-item-price">199 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Pad Thai Vegetar <span class="veg">Veg</span></div>
+            <div class="menu-item-desc">Risnudler med tofu, grønnsaker, egg og vår signatur tamarind-saus</div>
+          </div>
+          <div class="menu-item-price">159 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Stekte Eggnudler – Kylling</div>
+            <div class="menu-item-desc">Kinesiske eggnudler wok-stekt med kylling, paprika, sopp og lys soyasaus</div>
+          </div>
+          <div class="menu-item-price">169 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Stekte Eggnudler – Biff</div>
+            <div class="menu-item-desc">Møre biffskiver, eggnudler og sesong-grønnsaker i mørk østersaus</div>
+          </div>
+          <div class="menu-item-price">189 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Lo Mein – Reker &amp; Kylling</div>
+            <div class="menu-item-desc">Mykstekte hvete-nudler med reker, kylling, brokkoli og hvitløk-ingefærsaus</div>
+          </div>
+          <div class="menu-item-price">195 kr</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fried Rice -->
+    <div class="menu-cat reveal d2" id="cat-ris" role="tabpanel" aria-labelledby="tab-ris">
+      <div class="menu-list">
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Spesiell Stekt Ris</div>
+            <div class="menu-item-desc">Husets signaturrett: jasminris stekt med kylling, reker, egg og grønnsaker</div>
+          </div>
+          <div class="menu-item-price">159 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Stekt Ris – Kylling</div>
+            <div class="menu-item-desc">Dampet jasminris wok-stekt med kylling, egg, vårløk og soyasaus</div>
+          </div>
+          <div class="menu-item-price">149 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Stekt Ris – Biff</div>
+            <div class="menu-item-desc">Mør biff, ris, paprika, sopp og egg stekt på høy varme i woken</div>
+          </div>
+          <div class="menu-item-price">169 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Tom Yum Stekt Ris <span class="hot">🌶 Sterk</span></div>
+            <div class="menu-item-desc">Ris stekt med tom yum-paste, reker, sitrongress og kaffir-lime-blader</div>
+          </div>
+          <div class="menu-item-price">175 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Ananas Stekt Ris <span class="veg">Kan lages veg</span></div>
+            <div class="menu-item-desc">Thai klassiker med jasminris, frisk ananas, cashewnøtter og mild karri</div>
+          </div>
+          <div class="menu-item-price">165 kr</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Curry -->
+    <div class="menu-cat reveal d2" id="cat-curry" role="tabpanel" aria-labelledby="tab-curry">
+      <div class="menu-list">
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Rød Curry – Kylling <span class="hot">🌶 Medium</span></div>
+            <div class="menu-item-desc">Kremet rød thai curry med kylling, bambusskudd, basilikum og kokosmjølk</div>
+          </div>
+          <div class="menu-item-price">185 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Grønn Curry – Kylling <span class="hot">🌶🌶 Sterk</span></div>
+            <div class="menu-item-desc">Autentisk grønn thai curry med kylling, aubergine, thai-basilikum og kokos</div>
+          </div>
+          <div class="menu-item-price">185 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Massaman Curry – Biff</div>
+            <div class="menu-item-desc">Mild og rik sørthailandsk curry med biff, poteter, løk og peanøtter</div>
+          </div>
+          <div class="menu-item-price">209 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Panang Curry – Kylling <span class="hot">🌶 Medium</span></div>
+            <div class="menu-item-desc">Tykk, nøtteaktig curry med kylling, kaffir-lime og frisk basilikum</div>
+          </div>
+          <div class="menu-item-price">189 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Grønn Curry – Tofu <span class="veg">Vegansk</span></div>
+            <div class="menu-item-desc">Grønn curry med crispy tofu, søtpoteter og grønne bønner i kokossaus</div>
+          </div>
+          <div class="menu-item-price">175 kr</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wok -->
+    <div class="menu-cat reveal d2" id="cat-wok" role="tabpanel" aria-labelledby="tab-wok">
+      <div class="menu-list">
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Biff Chopsuey</div>
+            <div class="menu-item-desc">Mør norsk biff wok-stekt med sprø grønnsaker og smakfull østersaus. Serveres med ris</div>
+          </div>
+          <div class="menu-item-price">199 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Kylling Cashew <span class="hot">🌶 Mild</span></div>
+            <div class="menu-item-desc">Kylling og cashewnøtter wok-stekt med paprika, tørket chili og hoisin-saus</div>
+          </div>
+          <div class="menu-item-price">179 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Mongolian Beef <span class="hot">🌶 Medium</span></div>
+            <div class="menu-item-desc">Tynne biffskiver med vårløk i søt soyasaus – en kinesisk favorittpublikum</div>
+          </div>
+          <div class="menu-item-price">209 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Sweet &amp; Sour Kylling</div>
+            <div class="menu-item-desc">Sprø fritert kylling med paprika og ananas i klassisk søtsur saus</div>
+          </div>
+          <div class="menu-item-price">175 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Kylling Basil <span class="hot">🌶 Sterk</span></div>
+            <div class="menu-item-desc">Kylling hakket og stekt med hvitløk, tørket chili og hellig thai-basilikum</div>
+          </div>
+          <div class="menu-item-price">169 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Grønnsakswok <span class="veg">Vegansk</span></div>
+            <div class="menu-item-desc">Sesongferske grønnsaker wok-stekt med tofu, hvitløk og ingefær-soyasaus</div>
+          </div>
+          <div class="menu-item-price">155 kr</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spring Rolls -->
+    <div class="menu-cat reveal d2" id="cat-rolls" role="tabpanel" aria-labelledby="tab-rolls">
+      <div class="menu-list">
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Klassiske Vårruller (4 stk.)</div>
+            <div class="menu-item-desc">Hjemmelagde sprø vårruller fylt med glassnudler, kål og krydder. Søt chilisaus</div>
+          </div>
+          <div class="menu-item-price">89 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Kyllingvårruller (4 stk.) <span class="hot">🌶 Mild</span></div>
+            <div class="menu-item-desc">Sprø ruller fylt med krydret kylling, vårløk og glassnudler. Peanøttsaus</div>
+          </div>
+          <div class="menu-item-price">99 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Rekevårruller (4 stk.)</div>
+            <div class="menu-item-desc">Delikate reker og glassnudler i crispy rulleskinn. Serveres med søt-sur dipp</div>
+          </div>
+          <div class="menu-item-price">109 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Vårruller – Vegetar (4 stk.) <span class="veg">Vegansk</span></div>
+            <div class="menu-item-desc">Fylt med sopp, tofu, kinesisk kål og sesamolje i sprøtt rulleskinn</div>
+          </div>
+          <div class="menu-item-price">85 kr</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Mini Spring Roll Combo (8 stk.)</div>
+            <div class="menu-item-desc">Mix av kylling og klassiske vårruller. Perfekt forrett eller deling</div>
+          </div>
+          <div class="menu-item-price">149 kr</div>
+        </div>
+      </div>
+      <p class="menu-note reveal d3">
+        🌶 Sterkhetsnivå kan tilpasses på forespørsel – fortell oss ved bestilling.<br>
+        Alle retter kan tilberedes <strong>glutenfritt</strong> eller <strong>allergitilpasset</strong> – bare spør! Ring <a href="tel:21380211" style="color:var(--orange)">21 38 02 11</a>.
+      </p>
+    </div>
+
+    <p class="menu-note reveal d3" id="menuFootnote" style="margin-top:2rem">
+      🌶 Sterkhetsnivå kan tilpasses – fortell oss ved bestilling.
+      Alle retter kan tilberedes <strong>glutenfritt</strong> eller allergitilpasset. Ring <a href="tel:21380211" style="color:var(--orange)">21 38 02 11</a>.
+    </p>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     INFO & ÅPNINGSTIDER
+════════════════════════════════════ -->
+<section class="section section-alt" id="info" aria-labelledby="info-heading">
+  <div class="container">
+
+    <div class="reveal" style="text-align:center;margin-bottom:3rem">
+      <p class="tag">Praktisk informasjon</p>
+      <h2 class="section-title" id="info-heading">Åpningstider <span class="gold">&amp; Info</span></h2>
+      <div class="divider"><span>✦</span></div>
+    </div>
+
+    <div class="info-grid">
+      <div class="reveal">
+        <div class="info-block">
+          <h3 class="serif">Besøk oss</h3>
+          <p><strong>Asian Wok &amp; Cafe</strong> ligger midt i Grorud Senter – lett tilgjengelig med T-bane (linje 5, Grorud stasjon) og gratis parkering på senteret.</p>
+          <p>Vi tilbyr <strong>spising i restauranten</strong> og <strong>takeaway</strong>. For større bestillinger eller catering – ring oss gjerne på forhånd.</p>
+          <div class="price-badge">💰 Prisnivå: 200–300 kr per person</div>
+        </div>
+      </div>
+
+      <div class="reveal d2">
+        <div class="hours-card" aria-label="Åpningstider">
+          <p class="tag" style="margin-bottom:.8rem">Åpningstider</p>
+          <div class="hours-row" id="hr-man"><span class="day">Mandag</span><span class="time">10:00 – 20:00</span></div>
+          <div class="hours-row" id="hr-tir"><span class="day">Tirsdag</span><span class="time">10:00 – 20:00</span></div>
+          <div class="hours-row" id="hr-ons"><span class="day">Onsdag</span><span class="time">10:00 – 20:00</span></div>
+          <div class="hours-row" id="hr-tor"><span class="day">Torsdag</span><span class="time">10:00 – 20:00</span></div>
+          <div class="hours-row" id="hr-fre"><span class="day">Fredag</span><span class="time">10:00 – 20:00</span></div>
+          <div class="hours-row" id="hr-lor"><span class="day">Lørdag</span><span class="time">10:00 – 18:00</span></div>
+          <div class="hours-row" id="hr-son"><span class="day">Søndag</span><span class="time closed-txt">Stengt</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     KONTAKT
+════════════════════════════════════ -->
+<section class="section" id="kontakt" aria-labelledby="kontakt-heading">
+  <div class="container">
+
+    <div class="reveal" style="text-align:center;margin-bottom:3rem">
+      <p class="tag">Kontakt &amp; Finn oss</p>
+      <h2 class="section-title" id="kontakt-heading">Ta <span class="gold">Kontakt</span></h2>
+      <div class="divider"><span>✦</span></div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <h3>Kontaktinformasjon</h3>
+
+        <div class="cinfo-row">
+          <span class="cinfo-icon" aria-hidden="true">📍</span>
+          <div>
+            <div class="cinfo-label">Adresse</div>
+            <div class="cinfo-val">Grorud Senter<br>Bergensveien 2, 0963 Oslo</div>
+            <div class="cinfo-sub">T-bane linje 5 – Grorud stasjon</div>
+          </div>
+        </div>
+
+        <div class="cinfo-row">
+          <span class="cinfo-icon" aria-hidden="true">📞</span>
+          <div>
+            <div class="cinfo-label">Telefon</div>
+            <div class="cinfo-val"><a href="tel:21380211" style="color:inherit">21 38 02 11</a></div>
+            <div class="cinfo-sub">Ring for takeaway-bestilling</div>
+          </div>
+        </div>
+
+        <div class="cinfo-row">
+          <span class="cinfo-icon" aria-hidden="true">🕐</span>
+          <div>
+            <div class="cinfo-label">Åpent</div>
+            <div class="cinfo-val">Man–Fre: 10–20 · Lør: 10–18</div>
+            <div class="cinfo-sub">Søndag stengt</div>
+          </div>
+        </div>
+
+        <div class="cinfo-row">
+          <span class="cinfo-icon" aria-hidden="true">🛵</span>
+          <div>
+            <div class="cinfo-label">Levering</div>
+            <div class="cinfo-val">Foodora &amp; Wolt</div>
+            <div class="cinfo-sub">Rask levering til hjemmet</div>
+          </div>
+        </div>
+
+        <div class="cta-group">
+          <a href="tel:21380211" class="btn-call">📞 Ring Nå – 21 38 02 11</a>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=Grorud+Senter,+Bergensveien+2,+0963+Oslo"
+             target="_blank" rel="noopener noreferrer" class="btn-map">
+            🗺️ Veibeskrivelse til Grorud Senter
+          </a>
+        </div>
+      </div>
+
+      <div class="map-wrap reveal d2">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2000.5!2d10.8745!3d59.9504!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46417175ff0e9a45%3A0x52f33d1c0f68e001!2sBergensveien%202%2C%200963%20Oslo!5e0!3m2!1sno!2sno!4v1700000000000!5m2!1sno!2sno"
+          title="Kart: Asian Wok &amp; Cafe, Grorud Senter"
+          loading="lazy" allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-brand" style="margin-bottom:.5rem">
+          <div class="nav-icon" aria-hidden="true">🥢</div>
+          <div>
+            <div class="nav-name">Asian Wok &amp; Cafe</div>
+            <div class="nav-sub">Grorud Senter · Oslo</div>
+          </div>
+        </div>
+        <p>Autentisk asiatisk mat siden 2010.<br>Vi lager hvert måltid med friske råvarer og ekte kjærlighet.</p>
+      </div>
+      <div class="footer-links" aria-label="Hurtiglenker">
+        <a href="#meny">Meny</a>
+        <a href="#info">Åpningstider</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="tel:21380211">📞 21 38 02 11</a>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Grorud+Senter,+Bergensveien+2,+0963+Oslo"
+           target="_blank" rel="noopener">📍 Veibeskrivelse</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Asian Wok &amp; Cafe. Laget med <span>❤️</span> på Grorud.</p>
+      <p>Bergensveien 2, 0963 Oslo · <a href="tel:21380211" style="color:var(--orange)">21 38 02 11</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════ -->
+<script>
+'use strict';
+
+/* ── NAVBAR ─────────────────────────────────── */
+const nav = document.getElementById('nav');
+const ham = document.getElementById('ham');
+const navLinks = document.getElementById('navLinks');
+
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('solid', window.scrollY > 60);
+}, { passive: true });
+
+ham.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  ham.classList.toggle('open', open);
+  ham.setAttribute('aria-expanded', String(open));
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    ham.classList.remove('open');
+    ham.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  });
+});
+
+/* ── MENU TABS ──────────────────────────────── */
+function showCat(id, btn) {
+  document.querySelectorAll('.menu-cat').forEach(el => el.classList.remove('show'));
+  document.querySelectorAll('.menu-tab').forEach(t => {
+    t.classList.remove('active');
+    t.setAttribute('aria-selected', 'false');
+  });
+  document.getElementById('cat-' + id).classList.add('show');
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected', 'true');
+
+  // Skjul/vis global footnote
+  const fn = document.getElementById('menuFootnote');
+  if (fn) fn.style.display = id === 'rolls' ? 'none' : 'block';
+}
+
+/* ── ÅPNINGSTIDER ───────────────────────────── */
+const HOURS = {
+  0: null,
+  1: [10, 20], 2: [10, 20], 3: [10, 20],
+  4: [10, 20], 5: [10, 20],
+  6: [10, 18],
+};
+
+const DAY_IDS = ['hr-son','hr-man','hr-tir','hr-ons','hr-tor','hr-fre','hr-lor'];
+const DAY_NO  = ['Søndag','Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag'];
+
+function initHours() {
+  const now   = new Date();
+  const today = now.getDay();
+  const cur   = now.getHours() * 60 + now.getMinutes();
+
+  // Marker dagens rad
+  const rowId = DAY_IDS[today];
+  const row   = document.getElementById(rowId);
+  if (row) row.classList.add('today');
+
+  // Info strip
+  const h = HOURS[today];
+  const todayEl  = document.getElementById('stripToday');
+  const statusEl = document.getElementById('stripStatus');
+  if (!h) {
+    todayEl.textContent  = 'Stengt';
+    statusEl.textContent = 'Åpner mandag kl. 10';
+  } else {
+    const opens  = h[0] * 60;
+    const closes = h[1] * 60;
+    const isOpen = cur >= opens && cur < closes;
+    todayEl.textContent  = `${h[0]}:00 – ${h[1]}:00`;
+    statusEl.textContent = isOpen
+      ? '🟢 Åpent nå'
+      : cur < opens
+        ? `🟡 Åpner kl. ${h[0]}:00`
+        : '🔴 Stengt for i dag';
+  }
+}
+
+/* ── SCROLL REVEAL ──────────────────────────── */
+function initReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('show');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+}
+
+/* ── INIT ────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  initHours();
+  initReveal();
+});
+</script>
+</body>
+</html>
